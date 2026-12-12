@@ -60,6 +60,8 @@ SQLite is retained for local development and single-instance evaluation. For pro
 
 ### DEPLOYING TO HOSTINGER (SQLITE) — FIXING "DATABASE CONNECTION FAILED" AT LOGIN
 
+The live server at abhitcare.cloud keeps its settings in `/var/www/abhitcare.cloud/.env` and the database in `/var/www/abhitcare.cloud/data/hms.db`, outside the code folder. See [deploy/README.md](deploy/README.md) for its layout, deploy script and backups. The steps below are for a fresh install.
+
 There are two common causes; check both.
 
 **A. Frontend still points at `localhost` (most common on Hostinger).** Production builds use `https://abhitcare.cloud/api` regardless of `VITE_API_URL`. If the deployed site still calls `localhost`, it is serving an older frontend bundle. Rebuild (`npm --prefix frontend run build`) and re-upload the `frontend/dist` output. Also set `CORS_ORIGIN` in `backend/.env` to the frontend URL so the API accepts the request.
